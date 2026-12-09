@@ -12,9 +12,6 @@ class District extends Model
 {
     use SoftDeletes;
 
-    /**
-     * City this district belongs to.
-     */
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);

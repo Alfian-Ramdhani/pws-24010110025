@@ -8,9 +8,6 @@ use Illuminate\Database\Seeder;
 
 class DistrictSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $banggai = City::where('code', '72.01')->firstOrFail();

@@ -7,9 +7,6 @@ use Illuminate\Database\Seeder;
 
 class ProvinceSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         Province::create(['code' => 'NTB', 'name' => 'Nusa Tenggara Barat']);

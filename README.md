@@ -6,7 +6,7 @@ Tugas 1 & 2
 |---|---|
 | Nama | M. Alfian Ramdhani |
 | NIM | 24010110025 |
-| Kelas | A1 — S1 Ilmu Komputer |
+| Kelas | A1, S1 Ilmu Komputer |
 
 ## Perhitungan Nomor Provinsi
 
@@ -53,7 +53,7 @@ Server berjalan di `http://127.0.0.1:8000`. Semua request API wajib mengirim hea
 
 `.env.example` memakai driver `mysql` (cocok untuk MariaDB XAMPP maupun MySQL 8) dengan nama
 database `webservice-laravel`. Opsi `--force` pada `migrate` wajib disertakan agar database yang
-belum ada langsung dibuat tanpa pertanyaan `Would you like to create it?` — tanpa `--force`,
+belum ada langsung dibuat tanpa pertanyaan `Would you like to create it?` Tanpa `--force`,
 perintah itu berhenti dengan `SQLSTATE[HY000] [1049] Unknown database`. Pastikan MySQL/MariaDB
 XAMPP sudah menyala sebelum menjalankan perintah ini.
 
@@ -123,7 +123,7 @@ Pelanggaran validasi dibalas **422**. ID yang tidak ada dibalas **404** dengan
 
 ## Data Seeder
 
-- `ProvinceSeeder` — NTB, NTT, dan SULTENG (provinsi sesuai NIM)
-- `CitySeeder` — 4 kota/kabupaten di Sulawesi Tengah: Banggai (72.01), Donggala (72.03),
+- `ProvinceSeeder`: NTB, NTT, dan SULTENG (provinsi sesuai NIM)
+- `CitySeeder`: 4 kota/kabupaten di Sulawesi Tengah: Banggai (72.01), Donggala (72.03),
   Sigi (72.10), Kota Palu (72.71)
-- `DistrictSeeder` — 3 kecamatan untuk setiap kota (total 12)
+- `DistrictSeeder`: 3 kecamatan untuk setiap kota (total 12)

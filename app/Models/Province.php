@@ -12,9 +12,6 @@ class Province extends Model
 {
     use SoftDeletes;
 
-    /**
-     * Cities inside this province.
-     */
     public function cities(): HasMany
     {
         return $this->hasMany(City::class);
