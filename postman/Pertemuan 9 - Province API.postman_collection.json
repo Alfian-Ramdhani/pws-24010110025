@@ -1,0 +1,190 @@
+{
+  "info": {
+    "_postman_id": "3f8a1c62-9d4b-4e77-9a15-pertemuan9ws",
+    "name": "Web Service - Pertemuan 9 (Province API)",
+    "description": "Modul Praktikum Pertemuan ke-9 - Laravel 13. Uji GET daftar dan detail province.\n\nSebelum run: pastikan `php artisan serve` jalan di http://127.0.0.1:8000.\nSemua request mengirim header Accept: application/json sesuai modul.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET /api/provinces (daftar)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response berisi data, links, dan meta', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.have.property('data');",
+              "    pm.expect(body).to.have.property('links');",
+              "    pm.expect(body).to.have.property('meta');",
+              "});",
+              "",
+              "pm.test('Jumlah data = 2 (NTB dan NTT)', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.data).to.be.an('array').with.lengthOf(2);",
+              "});",
+              "",
+              "pm.test('meta.per_page = 10 dan meta.total = 2', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.meta.per_page).to.eql(10);",
+              "    pm.expect(body.meta.total).to.eql(2);",
+              "    pm.expect(body.meta.current_page).to.eql(1);",
+              "});",
+              "",
+              "pm.test('Field tiap data: id, code, name, created_at, updated_at', function () {",
+              "    const item = pm.response.json().data[0];",
+              "    pm.expect(Object.keys(item)).to.eql(['id', 'code', 'name', 'created_at', 'updated_at']);",
+              "});",
+              "",
+              "pm.test('deleted_at tidak ikut terkirim', function () {",
+              "    const item = pm.response.json().data[0];",
+              "    pm.expect(item).to.not.have.property('deleted_at');",
+              "});",
+              "",
+              "pm.test('Data pertama adalah NTB', function () {",
+              "    const item = pm.response.json().data[0];",
+              "    pm.expect(item.code).to.eql('NTB');",
+              "    pm.expect(item.name).to.eql('Nusa Tenggara Barat');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/provinces",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "provinces"]
+        }
+      }
+    },
+    {
+      "name": "2. GET /api/provinces/1 (detail NTB)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('id = 1 dan code = NTB', function () {",
+              "    const item = pm.response.json().data;",
+              "    pm.expect(item.id).to.eql(1);",
+              "    pm.expect(item.code).to.eql('NTB');",
+              "    pm.expect(item.name).to.eql('Nusa Tenggara Barat');",
+              "});",
+              "",
+              "pm.test('created_at berformat ISO 8601 (UTC)', function () {",
+              "    const item = pm.response.json().data;",
+              "    pm.expect(item.created_at).to.match(/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$/);",
+              "});",
+              "",
+              "pm.test('deleted_at tidak ikut terkirim', function () {",
+              "    pm.expect(pm.response.json().data).to.not.have.property('deleted_at');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/provinces/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "provinces", "1"]
+        }
+      }
+    },
+    {
+      "name": "3. GET /api/provinces/999 (id tidak ada)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Pesan: Data not found.', function () {",
+              "    pm.expect(pm.response.json()).to.eql({ message: 'Data not found.' });",
+              "});",
+              "",
+              "pm.test('Tidak ada trace / exception panjang', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body).to.not.have.property('exception');",
+              "    pm.expect(body).to.not.have.property('trace');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/provinces/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "provinces", "999"]
+        }
+      }
+    },
+    {
+      "name": "4. GET /api/tes (endpoint tidak ada)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test('Pesan: Endpoint not found.', function () {",
+              "    pm.expect(pm.response.json()).to.eql({ message: 'Endpoint not found.' });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/tes",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tes"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}
